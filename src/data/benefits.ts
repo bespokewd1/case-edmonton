@@ -50,7 +50,7 @@ export const heartBenefits = [
 export const essentricsIntro = [
   "Essentrics is an intuitive chain of dynamic movement sequences based upon the sciences of anatomy and physiotherapy that stretch, strengthen, unlock the entire body and improve your balance. You move at your own pace and level of endurance and in your range of motion. You work out PAIN-FREE!",
   "It will keep all your moving parts moving – in a pleasant, zero impact, pain-free way.",
-  "Lynn Bohuch provides ZOOM on-line classes with a focus on the needs of CASE participants. She has been instructing CASE exercisers since 2004. The classes she recommends for CASE members are the Release and Rebalance and the Strengthen your Strength Fusion classes."
+  "Lynn provides ZOOM on-line classes with a focus on the needs of CASE participants. She has been instructing CASE exercisers since 2004. The classes she recommends for CASE members are the Release and Rebalance and the Strengthen your Strength Fusion classes."
 ];
 
 export const essentricsClasses = [
