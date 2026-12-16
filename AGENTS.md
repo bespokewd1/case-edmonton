@@ -23,3 +23,5 @@
 - Reserve future photography with the shared blank PhotoPlaceholder instead of image elements or carousel controls, so pages never request generated photos while awaiting client assets.
 
 - Activity illustrations come from src/data/clipart.ts and render through ClipArtPanel; files are bundled in src/assets/clipart with their public-domain source listed in SOURCES.md, so every image stays traceable, non-AI and deployable on Netlify.
+
+- Newsletter has a dedicated /newsletter route: each issue's PDF lives in public/newsletters and its pages are pre-rendered WebP images bundled under src/assets/newsletters/<year-month>, so issues read well on phones (no embedded PDF viewer) and work on Netlify.

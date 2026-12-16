@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { Newspaper } from "lucide-react";
 import { pageHead } from "@/lib/site";
 import { upcomingEvents } from "@/data/events";
@@ -59,7 +59,7 @@ function Events() {
           <div>
             <h2 className="text-3xl">Heart Murmurs — CASE Newsletter</h2>
             <p className="mt-4 text-lg">Heart Murmurs is our membership newsletter, with articles on heart-health management along with updates on upcoming events and programs.</p>
-            <p className="mt-4 rounded-xl bg-secondary px-5 py-4 font-semibold">The latest issue will be shared here soon. Past issues will be available in the future members area.</p>
+            <Link to="/newsletter" className="btn btn-primary mt-6">Read the Latest Issue</Link>
           </div>
         </div>
       </section>

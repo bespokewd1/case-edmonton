@@ -18,6 +18,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as MembersRouteImport } from './routes/members'
 import { Route as MembershipRouteImport } from './routes/membership'
+import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const MembershipRoute = MembershipRouteImport.update({
   path: '/membership',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NewsletterRoute = NewsletterRouteImport.update({
+  id: '/newsletter',
+  path: '/newsletter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/events': typeof EventsRoute
   '/members': typeof MembersRoute
   '/membership': typeof MembershipRoute
+  '/newsletter': typeof NewsletterRoute
   '/privacy': typeof PrivacyRoute
 }
 export interface FileRoutesByTo {
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/events': typeof EventsRoute
   '/members': typeof MembersRoute
   '/membership': typeof MembershipRoute
+  '/newsletter': typeof NewsletterRoute
   '/privacy': typeof PrivacyRoute
 }
 export interface FileRoutesById {
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/events': typeof EventsRoute
   '/members': typeof MembersRoute
   '/membership': typeof MembershipRoute
+  '/newsletter': typeof NewsletterRoute
   '/privacy': typeof PrivacyRoute
 }
 export interface FileRouteTypes {
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/members'
     | '/membership'
+    | '/newsletter'
     | '/privacy'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/members'
     | '/membership'
+    | '/newsletter'
     | '/privacy'
   id:
     | '__root__'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/events'
     | '/members'
     | '/membership'
+    | '/newsletter'
     | '/privacy'
   fileRoutesById: FileRoutesById
 }
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   EventsRoute: typeof EventsRoute
   MembersRoute: typeof MembersRoute
   MembershipRoute: typeof MembershipRoute
+  NewsletterRoute: typeof NewsletterRoute
   PrivacyRoute: typeof PrivacyRoute
 }
 
@@ -225,6 +238,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MembershipRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/newsletter': {
+      id: '/newsletter'
+      path: '/newsletter'
+      fullPath: '/newsletter'
+      preLoaderRoute: typeof NewsletterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacy': {
       id: '/privacy'
       path: '/privacy'
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   EventsRoute: EventsRoute,
   MembersRoute: MembersRoute,
   MembershipRoute: MembershipRoute,
+  NewsletterRoute: NewsletterRoute,
   PrivacyRoute: PrivacyRoute,
 }
 export const routeTree = rootRouteImport
