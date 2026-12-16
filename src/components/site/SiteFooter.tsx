@@ -48,7 +48,7 @@ export function SiteFooter() {
       <div className="border-t border-border">
         <div className="container-site flex flex-col gap-3 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p>© {year} Cardiac Athletic Society of Edmonton. All rights reserved.</p>
+            <p>{year} Cardiac Athletic Society of Edmonton. All rights reserved.</p>
             <p>
               Web Development by{" "}
               <a href="https://www.facebook.com/bespokewebdesignEdmonton/" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
