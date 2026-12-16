@@ -5,7 +5,6 @@ import { Logo } from "./Logo";
 import { EdmontonNow } from "./EdmontonNow";
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
   return (
     <footer className="mt-24 border-t border-border bg-card">
       <div className="container-site grid gap-12 py-16 md:grid-cols-3">
@@ -47,15 +46,12 @@ export function SiteFooter() {
       </div>
       <div className="border-t border-border">
         <div className="container-site flex flex-col gap-3 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1">
-            <p>{year} Cardiac Athletic Society of Edmonton. All rights reserved.</p>
-            <p>
-              Web Development by{" "}
-              <a href="https://www.facebook.com/bespokewebdesignEdmonton/" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
-                Bespoke Web Design
-              </a>
-            </p>
-          </div>
+          <p>
+            Web Development by{" "}
+            <a href="https://www.facebook.com/bespokewebdesignEdmonton/" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+              Bespoke Web Design
+            </a>
+          </p>
           <div className="flex gap-6">
             <Link to="/privacy" className="hover:text-primary hover:underline">Privacy Policy</Link>
             <Link to="/accessibility" className="hover:text-primary hover:underline">Accessibility</Link>
