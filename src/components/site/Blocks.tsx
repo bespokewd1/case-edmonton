@@ -8,13 +8,12 @@ export function PhotoPlaceholder({ className = "" }: { className?: string }) {
   return (
     <div
       role="img"
-      aria-label="Photo coming soon — reserved for CASE community photography"
+      aria-label="Photo coming soon"
       data-testid="photo-placeholder"
       className={`flex w-full flex-col items-center justify-center gap-1.5 border-2 border-dashed border-primary/20 bg-secondary px-4 py-6 text-center ${className}`}
     >
       <Camera className="h-7 w-7 text-primary/45" aria-hidden="true" />
       <p className="text-sm font-bold text-primary/80">Photo Coming Soon</p>
-      <p className="max-w-[24ch] text-xs text-muted-foreground">Reserved for CASE community photography</p>
     </div>
   );
 }
