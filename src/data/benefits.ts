@@ -23,7 +23,7 @@ export const heartBenefits = [
   },
   {
     "title": "Exercise is key to weight control",
-    "text": "Especially when combined with a smart diet, being physically active is an essential component for losing weight and even more important for keeping it off, Stewart says—which in turn helps optimize heart health. Being overweight puts stress on the heart and is a risk factor for heart disease and stroke."
+    "text": "Especially when combined with a smart diet, being physically active is an essential component for losing weight and even more important for keeping it off, - which in turn helps optimize heart health. Being overweight puts stress on the heart and is a risk factor for heart disease and stroke."
   },
   {
     "title": "Exercise helps strengthen muscles",
