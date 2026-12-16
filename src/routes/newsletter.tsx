@@ -43,20 +43,12 @@ function Newsletter() {
         <div className="container-site max-w-4xl py-12 md:py-16">
           <h1 className="text-3xl md:text-5xl">Heart Murmurs — CASE Newsletter</h1>
           <p className="mt-5 text-lg text-muted-foreground md:text-xl">Heart Murmurs is our membership newsletter, with articles on heart-health management along with updates on upcoming events and programs.</p>
+          <div className="mt-7"><IssueActions /></div>
         </div>
       </section>
 
-      <section aria-labelledby="issue-title" className="container-site max-w-4xl py-10 md:py-14">
-        <div className="card-surface flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
-          <div className="min-w-0">
-            <p className="eyebrow">Latest issue</p>
-            <h2 id="issue-title" className="mt-1 text-2xl md:text-3xl">{ISSUE.label}</h2>
-            <p className="mt-1 text-muted-foreground">{pages.length} pages · PDF</p>
-          </div>
-          <IssueActions />
-        </div>
-
-        <ol className="mt-8 space-y-5" aria-label={`Heart Murmurs ${ISSUE.label} pages`}>
+      <section aria-label={`Heart Murmurs ${ISSUE.label} issue`} className="container-site max-w-4xl py-10 md:py-14">
+        <ol className="space-y-5" aria-label={`Heart Murmurs ${ISSUE.label} pages`}>
           {pages.map((src, i) => (
             <li key={src}>
               <a href={`${ISSUE.pdf}#page=${i + 1}`} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-border bg-white shadow-soft">
