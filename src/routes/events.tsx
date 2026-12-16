@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Newspaper } from "lucide-react";
 import { pageHead } from "@/lib/site";
 import { upcomingEvents } from "@/data/events";
-import { ContactCta, EmptyEvents, EventCard, PageHero, SectionHeading, PhotoPlaceholder } from "@/components/site/Blocks";
+import { ClipArtPanel, ContactCta, EmptyEvents, EventCard, PageHero, SectionHeading, PhotoPlaceholder } from "@/components/site/Blocks";
+import { clipArt } from "@/data/clipart";
 
 export const Route = createFileRoute("/events")({
   head: () =>
@@ -64,7 +65,7 @@ function Events() {
       </section>
 
       <section className="container-site grid items-center gap-12 lg:grid-cols-2">
-        <PhotoPlaceholder className="aspect-[4/3] w-full rounded-3xl  lg:order-2" />
+        <ClipArtPanel items={[clipArt.barbecue, clipArt.christmas]} className="rounded-3xl lg:order-2" />
         <div>
           <SectionHeading eyebrow="Gatherings" title="Community Gatherings" />
           <div className="mt-6 space-y-4 text-lg">

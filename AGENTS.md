@@ -21,3 +21,5 @@
 - Benefits has a dedicated /benefits route with client-supplied static copy in src/data/benefits.ts; keep article sources alongside their sections so health content retains attribution.
 
 - Reserve future photography with the shared blank PhotoPlaceholder instead of image elements or carousel controls, so pages never request generated photos while awaiting client assets.
+
+- Activity illustrations come from src/data/clipart.ts and render through ClipArtPanel; files are bundled in src/assets/clipart with their public-domain source listed in SOURCES.md, so every image stays traceable, non-AI and deployable on Netlify.

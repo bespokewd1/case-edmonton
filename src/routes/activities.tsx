@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { pageHead } from "@/lib/site";
-import { ContactCta, Notice, PageHero, PhotoPlaceholder } from "@/components/site/Blocks";
+import { ClipArtPanel, ContactCta, Notice, PageHero, PhotoPlaceholder } from "@/components/site/Blocks";
+import { clipArt, type ClipArt } from "@/data/clipart";
 
 export const Route = createFileRoute("/activities")({
   head: () =>
@@ -13,29 +14,29 @@ export const Route = createFileRoute("/activities")({
   component: Activities,
 });
 
-type Item = { id: string; title: string; body: string[]; location?: string; list?: string[]; note?: string };
+type Item = { id: string; title: string; body: string[]; location?: string; list?: string[]; note?: string; art?: ClipArt[] };
 
 const items: Item[] = [
   {
-    id: "exercise", title: "Healthy at Heart Exercise", 
+    id: "exercise", art: [clipArt.exercise, clipArt.pickleball, clipArt.indoorTrack], title: "Healthy at Heart Exercise", 
     body: ["Our exercise program offers a variety of engaging activities that support heart health, strength, mobility, and social connection — at a pace that's comfortable and accessible.", "Healthy at Heart meets on Tuesdays and Thursdays, starting with an aerobic class and followed by pickleball."],
     list: ["Aerobic exercise — 11:30 a.m. to 12:15 p.m.", "Pickleball — 12:15 p.m. to 12:45 p.m."],
     location: "Booster Juice Recreation Centre (Terwillegar), Edmonton",
     note: "Tuesdays & Thursdays · 11:30 a.m. – 12:45 p.m. New faces are always welcome.",
   },
   {
-    id: "golf", title: "Golf", 
+    id: "golf", art: [clipArt.outdoorGolf, clipArt.virtualGolf], title: "Golf", 
     body: ["Members enjoy regular golf throughout the season at a relaxed, friendly pace that welcomes all skill levels.", "In winter, virtual golf opportunities keep the swing going until spring."],
     location: "Countryside (venue to be confirmed)",
     note: "Contact CASE for current program details.",
   },
   {
-    id: "walking", title: "Walking Group", 
+    id: "walking", art: [clipArt.outdoorWalks], title: "Walking Group", 
     body: ["Seasonal summer walking sessions offer a relaxed, social way to build endurance and enjoy the outdoors."],
     note: "Contact CASE for current program details.",
   },
   {
-    id: "bowling", title: "Bowling", 
+    id: "bowling", art: [clipArt.bowling], title: "Bowling", 
     body: ["A fun, low-impact activity that supports coordination, balance, and camaraderie among members."],
     note: "Contact CASE for current program details.",
   },
@@ -45,7 +46,7 @@ const items: Item[] = [
     note: "Contact CASE for current program details.",
   },
   {
-    id: "social", title: "Social Programs", 
+    id: "social", art: [clipArt.barbecue, clipArt.christmas], title: "Social Programs", 
     body: ["Community and connection are a vital part of CASE. Members often describe the social side of CASE as just as important as the exercise. Our yearly traditions include:"],
     list: ["Summer Barbecue — June", "Christmas Dinner Party — December", "Welcome-Back Dinner — January", "Monthly Social Breakfast"],
     note: "These are recurring traditions. Contact CASE for this year's dates.",
@@ -66,7 +67,11 @@ function Activities() {
       <div className="container-site space-y-20 py-16">
         {items.map((i, idx) => (
           <section key={i.id} id={i.id} className="grid scroll-mt-28 items-center gap-10 lg:grid-cols-2">
-            <PhotoPlaceholder className={`aspect-[4/3] rounded-3xl ${idx % 2 ? "lg:order-2" : ""}`} />
+            {i.art ? (
+              <ClipArtPanel items={i.art} className={`rounded-3xl ${idx % 2 ? "lg:order-2" : ""}`} />
+            ) : (
+              <PhotoPlaceholder className={`aspect-[4/3] rounded-3xl ${idx % 2 ? "lg:order-2" : ""}`} />
+            )}
             <div>
               <h2 className="text-3xl md:text-4xl">{i.title}</h2>
               <div className="mt-5 space-y-4 text-lg">{i.body.map((p) => <p key={p}>{p}</p>)}</div>

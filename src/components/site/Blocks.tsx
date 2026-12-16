@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { CalendarClock, Camera, MapPin, Clock, Tag } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CaseEvent } from "@/data/events";
+import type { ClipArt } from "@/data/clipart";
 
 /** Reserved space for future client-supplied photography. */
 export function PhotoPlaceholder({ className = "" }: { className?: string }) {
@@ -14,6 +15,21 @@ export function PhotoPlaceholder({ className = "" }: { className?: string }) {
     >
       <Camera className="h-7 w-7 text-primary/45" aria-hidden="true" />
       <p className="text-sm font-bold text-primary/80">Photo Coming Soon</p>
+    </div>
+  );
+}
+
+/** Labelled activity clip art shown in place of a photo space. */
+export function ClipArtPanel({ items, className = "", showLabels = true }: { items: ClipArt[]; className?: string; showLabels?: boolean }) {
+  const cols = items.length >= 3 ? "grid-cols-3" : items.length === 2 ? "grid-cols-2" : "grid-cols-1";
+  return (
+    <div data-testid="clip-art-panel" className={`grid items-end gap-3 border border-border bg-card p-4 sm:gap-5 sm:p-6 ${cols} ${className}`}>
+      {items.map((a) => (
+        <figure key={a.label} className="flex min-w-0 flex-col items-center gap-3">
+          <img src={a.src} alt={a.alt} width={a.width} height={a.height} loading="lazy" className={`w-auto max-w-full object-contain ${items.length === 1 ? "h-44 sm:h-60" : "h-28 sm:h-44"}`} />
+          {showLabels && <figcaption className="text-center text-sm font-bold text-primary sm:text-base">{a.label}</figcaption>}
+        </figure>
+      ))}
     </div>
   );
 }
