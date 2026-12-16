@@ -1,10 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Newspaper } from "lucide-react";
-import education from "@/assets/education.jpg";
-import breakfast from "@/assets/community-breakfast.jpg";
 import { pageHead } from "@/lib/site";
 import { upcomingEvents } from "@/data/events";
-import { ContactCta, EmptyEvents, EventCard, PageHero, SectionHeading } from "@/components/site/Blocks";
+import { ContactCta, EmptyEvents, EventCard, PageHero, SectionHeading, PhotoPlaceholder } from "@/components/site/Blocks";
 
 export const Route = createFileRoute("/events")({
   head: () =>
@@ -48,7 +46,7 @@ function Events() {
             </ul>
             <p className="mt-6 text-muted-foreground">Guest speakers may include healthcare professionals and community specialists.</p>
           </div>
-          <img src={education} alt="Members listening to an educational presentation" width={1024} height={768} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-card" />
+          <PhotoPlaceholder className="aspect-[4/3] w-full rounded-3xl" />
         </div>
       </section>
 
@@ -66,7 +64,7 @@ function Events() {
       </section>
 
       <section className="container-site grid items-center gap-12 lg:grid-cols-2">
-        <img src={breakfast} alt="Members enjoying a meal together" width={1200} height={912} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-card lg:order-2" />
+        <PhotoPlaceholder className="aspect-[4/3] w-full rounded-3xl  lg:order-2" />
         <div>
           <SectionHeading eyebrow="Gatherings" title="Community Gatherings" />
           <div className="mt-6 space-y-4 text-lg">

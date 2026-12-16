@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Dumbbell, GraduationCap, Info, Users, Clock } from "lucide-react";
-import breakfast from "@/assets/community-breakfast.jpg";
 import { pageHead } from "@/lib/site";
 import { Notice, PageHero, SectionHeading } from "@/components/site/Blocks";
 
@@ -30,7 +29,7 @@ const steps = [
 function Membership() {
   return (
     <>
-      <PageHero eyebrow="Membership" title="Join a Community That Cares About Staying Active" text="CASE brings together people interested in heart-healthy living, recreation, education, and meaningful social connections." image={breakfast} alt="Members chatting over coffee at a community breakfast" />
+      <PageHero eyebrow="Membership" title="Join a Community That Cares About Staying Active" text="CASE brings together people interested in heart-healthy living, recreation, education, and meaningful social connections." photoPlaceholder />
 
       <section className="container-site grid gap-10 py-20 lg:grid-cols-2">
         <div>

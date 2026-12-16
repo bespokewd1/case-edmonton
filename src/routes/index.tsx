@@ -1,19 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Activity, Dumbbell, CalendarHeart, Footprints, GraduationCap, Smile, Trophy, Users, Coffee, CircleDot, HeartPulse } from "lucide-react";
-import hero from "@/assets/hero-river-valley.jpg";
-import heroGolf from "@/assets/hero-golf.jpg";
-import heroPickleball from "@/assets/hero-pickleball.jpg";
-import { HeroCarousel } from "@/components/site/HeroCarousel";
 import { BenefitCarousel } from "@/components/site/BenefitCarousel";
-import walkers from "@/assets/hero-walking.jpg";
-import breakfast from "@/assets/community-breakfast.jpg";
-import exercise from "@/assets/exercise.jpg";
-import golf from "@/assets/golf.jpg";
-import bowling from "@/assets/bowling.jpg";
-import education from "@/assets/education.jpg";
 import { pageHead } from "@/lib/site";
 import { upcomingEvents } from "@/data/events";
-import { EmptyEvents, EventCard, SectionHeading } from "@/components/site/Blocks";
+import { EmptyEvents, EventCard, SectionHeading, PhotoPlaceholder } from "@/components/site/Blocks";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -28,12 +18,12 @@ export const Route = createFileRoute("/")({
 });
 
 const activities = [
-  { title: "Heart-Healthy Exercise", text: "Healthy at Heart: aerobics and pickleball every Tuesday and Thursday, 11:30 a.m. – 12:45 p.m., at Booster Juice Recreation Centre (Terwillegar).", img: exercise, alt: "Older adults taking part in a group exercise class in a bright gym", icon: HeartPulse },
-  { title: "Golf", text: "Enjoy recreational golf with fellow members and participate in seasonal activities.", img: golf, alt: "Two friends putting on a sunny golf green", icon: Trophy },
-  { title: "Walking Groups", text: "Get outdoors, enjoy fresh air, and connect with friends through group walks.", img: walkers, alt: "A group of adults walking together on a river valley trail", icon: Footprints },
-  { title: "Bowling", text: "Have fun, stay engaged, and enjoy low-impact recreation in a social setting.", img: bowling, alt: "A man bowling while friends cheer behind him", icon: CircleDot },
-  { title: "Social Gatherings", text: "Build friendships through community breakfasts, celebrations, and special events.", img: breakfast, alt: "Friends laughing together over breakfast in a community hall", icon: Coffee },
-  { title: "Educational Sessions", text: "Learn about heart health, wellness, safety, and everyday topics through educational presentations.", img: education, alt: "An audience listening to a friendly presentation in a community room", icon: GraduationCap },
+  { title: "Heart-Healthy Exercise", text: "Healthy at Heart: aerobics and pickleball every Tuesday and Thursday, 11:30 a.m. – 12:45 p.m., at Booster Juice Recreation Centre (Terwillegar).", icon: HeartPulse },
+  { title: "Golf", text: "Enjoy recreational golf with fellow members and participate in seasonal activities.", icon: Trophy },
+  { title: "Walking Groups", text: "Get outdoors, enjoy fresh air, and connect with friends through group walks.", icon: Footprints },
+  { title: "Bowling", text: "Have fun, stay engaged, and enjoy low-impact recreation in a social setting.", icon: CircleDot },
+  { title: "Social Gatherings", text: "Build friendships through community breakfasts, celebrations, and special events.", icon: Coffee },
+  { title: "Educational Sessions", text: "Learn about heart health, wellness, safety, and everyday topics through educational presentations.", icon: GraduationCap },
 ];
 
 const benefits = [
@@ -48,15 +38,6 @@ function Home() {
   const events = upcomingEvents().slice(0, 3);
   return (
     <>
-      <section aria-labelledby="mission-heading" className="border-b border-border bg-card">
-        <div className="container-site py-8 sm:py-10 lg:py-12">
-          <h2 id="mission-heading" className="text-3xl sm:text-4xl">Our Mission</h2>
-          <p className="mt-4 max-w-5xl text-lg leading-relaxed sm:text-xl">
-            The Cardiac Athletic Society of Edmonton or CASE is an association of adults who are concerned about heart health and wish to stay active through participation in heart-healthy fitness, educational and social programs.
-          </p>
-        </div>
-      </section>
-
       {/* Hero */}
       <section className="bg-card">
         <div className="container-site grid items-center gap-x-10 gap-y-5 py-7 sm:py-10 lg:grid-cols-[1fr_1.05fr] lg:gap-x-12 lg:py-12 xl:py-16">
@@ -77,18 +58,21 @@ function Home() {
             </div>
           </div>
           <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-          <HeroCarousel
-            slides={[
-              { src: hero, alt: "Four friends, seen from behind, walking a trail in Edmonton's river valley with the downtown skyline ahead" },
-              { src: heroGolf, alt: "Two golfers, seen from behind, carrying their bags down a sunny fairway lined with spruce and birch trees" },
-              { src: heroPickleball, alt: "Members playing a friendly game of doubles pickleball in a bright recreation centre gym" },
-            ]}
-          />
+          <PhotoPlaceholder className="aspect-[4/3] rounded-xl lg:aspect-[5/4]" />
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:hidden">
             <Button asChild variant="ghost" className="btn btn-primary rounded-xl"><Link to="/activities">Explore Activities</Link></Button>
             <Button asChild variant="ghost" className="btn btn-outline rounded-xl"><Link to="/membership">Become a Member</Link></Button>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="mission-heading" className="border-b border-border bg-card">
+        <div className="container-site py-8 sm:py-10 lg:py-12">
+          <h2 id="mission-heading" className="text-3xl sm:text-4xl">Our Mission</h2>
+          <p className="mt-4 max-w-5xl text-lg leading-relaxed sm:text-xl">
+            The Cardiac Athletic Society of Edmonton or CASE is an association of adults who are concerned about heart health and wish to stay active through participation in heart-healthy fitness, educational and social programs.
+          </p>
         </div>
       </section>
 
@@ -110,7 +94,7 @@ function Home() {
 
       {/* About intro */}
       <section className="container-site grid items-center gap-12 py-20 lg:grid-cols-2">
-        <img src={breakfast} alt="Friends sharing coffee and conversation at a community breakfast" width={1200} height={912} loading="lazy" className="aspect-[4/3] w-full rounded-3xl object-cover shadow-card lg:order-2" />
+        <PhotoPlaceholder className="aspect-[4/3] w-full rounded-3xl  lg:order-2" />
         <div>
           <SectionHeading eyebrow="About CASE" title="A Community That Keeps You Moving Forward" />
           <div className="mt-6 space-y-4 text-lg">
@@ -129,7 +113,7 @@ function Home() {
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {activities.map((a) => (
               <li key={a.title} className="card-surface overflow-hidden">
-                <img src={a.img} alt={a.alt} width={1024} height={768} loading="lazy" className="aspect-[16/10] w-full object-cover" />
+                <PhotoPlaceholder className="aspect-[16/10] w-full object-cover" />
                 <div className="p-6">
                   <h3 className="flex items-center gap-2 text-xl"><a.icon className="h-5 w-5 text-warm" aria-hidden="true" />{a.title}</h3>
                   <p className="mt-2 text-muted-foreground">{a.text}</p>

@@ -3,18 +3,21 @@ import { CalendarClock, MapPin, Clock, Tag } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CaseEvent } from "@/data/events";
 
-export function PageHero({ eyebrow, title, text, image, alt }: { eyebrow: string; title: string; text: string; image?: string; alt?: string }) {
+/** Empty reserved space for future client-supplied photography. */
+export function PhotoPlaceholder({ className = "" }: { className?: string }) {
+  return <div aria-hidden="true" data-testid="photo-placeholder" className={`w-full bg-secondary ${className}`} />;
+}
+
+export function PageHero({ eyebrow, title, text, photoPlaceholder = false }: { eyebrow: string; title: string; text: string; photoPlaceholder?: boolean }) {
   return (
     <section className="border-b border-border bg-card">
-      <div className={`container-site grid items-center gap-10 py-14 md:py-20 ${image ? "lg:grid-cols-2" : ""}`}>
+      <div className={`container-site grid items-center gap-10 py-14 md:py-20 ${photoPlaceholder ? "lg:grid-cols-2" : ""}`}>
         <div className="max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="mt-4 text-4xl md:text-5xl">{title}</h1>
           <p className="mt-5 text-lg text-muted-foreground md:text-xl">{text}</p>
         </div>
-        {image && (
-          <img src={image} alt={alt ?? ""} width={1024} height={768} className="aspect-[4/3] w-full rounded-2xl object-cover shadow-card" />
-        )}
+        {photoPlaceholder && <PhotoPlaceholder className="aspect-[4/3] rounded-2xl" />}
       </div>
     </section>
   );

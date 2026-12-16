@@ -17,3 +17,5 @@
 - Keep the optimized CASE logo as a bundled source-controlled image and the matching favicon as a square public PNG, ensuring brand assets also work in standalone Netlify deployments.
 
 - Header-specific navigation stays in SiteHeader; use existing route sections for direct destinations and keep footer navigation independent, so header refinements preserve page access.
+
+- Reserve future photography with the shared blank PhotoPlaceholder instead of image elements or carousel controls, so pages never request generated photos while awaiting client assets.
