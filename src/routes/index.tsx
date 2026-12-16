@@ -48,6 +48,15 @@ function Home() {
   const events = upcomingEvents().slice(0, 3);
   return (
     <>
+      <section aria-labelledby="mission-heading" className="border-b border-border bg-card">
+        <div className="container-site py-8 sm:py-10 lg:py-12">
+          <h2 id="mission-heading" className="text-3xl sm:text-4xl">Our Mission</h2>
+          <p className="mt-4 max-w-5xl text-lg leading-relaxed sm:text-xl">
+            The Cardiac Athletic Society of Edmonton or CASE is an association of adults who are concerned about heart health and wish to stay active through participation in heart-healthy fitness, educational and social programs.
+          </p>
+        </div>
+      </section>
+
       {/* Hero */}
       <section className="bg-card">
         <div className="container-site grid items-center gap-x-10 gap-y-5 py-7 sm:py-10 lg:grid-cols-[1fr_1.05fr] lg:gap-x-12 lg:py-12 xl:py-16">
@@ -135,7 +144,7 @@ function Home() {
       </section>
 
       {/* Benefits */}
-      <section className="container-site py-20">
+      <section id="benefits" className="container-site scroll-mt-28 py-20">
         <SectionHeading center eyebrow="Benefits of CASE" title="More Than Activities. A Place to Belong." text="Over the years, CASE members have discovered that taking part in our exercise, educational, and social programs brings meaningful, lasting benefits:" />
         <BenefitCarousel benefits={benefits} />
         <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-foreground">Everyone's experience is different. CASE is a community group, not a medical service — please follow your own healthcare provider's advice.</p>

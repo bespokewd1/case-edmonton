@@ -44,7 +44,7 @@ function About() {
         </div>
       </section>
 
-      <section className="bg-secondary py-20">
+      <section id="history" className="scroll-mt-28 bg-secondary py-20">
         <div className="container-site grid gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Our story" title="More than four decades of keeping each other moving" />

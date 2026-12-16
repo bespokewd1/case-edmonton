@@ -15,3 +15,5 @@
 - The homepage uses a responsive grid: introduction/photo/actions in mobile order, with an inline desktop action group; manual photo carousel controls use the shared Button component for accessible interaction.
 - All CASE brand placements use the shared Logo component and its proportionally sized mascot beside the full name, so header, footer and Members stay consistent.
 - Keep the optimized CASE logo as a bundled source-controlled image and the matching favicon as a square public PNG, ensuring brand assets also work in standalone Netlify deployments.
+
+- Header-specific navigation stays in SiteHeader; use existing route sections for direct destinations and keep footer navigation independent, so header refinements preserve page access.

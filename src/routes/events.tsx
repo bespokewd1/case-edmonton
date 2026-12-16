@@ -35,7 +35,7 @@ function Events() {
         </div>
       </section>
 
-      <section className="bg-secondary py-20">
+      <section id="education" className="scroll-mt-28 bg-secondary py-20">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <div>
             <SectionHeading eyebrow="Education" title="Learning Together" text="CASE hosts educational sessions on heart health, exercise, lifestyle, and other useful topics." />
@@ -52,7 +52,7 @@ function Events() {
         </div>
       </section>
 
-      <section className="container-site py-20">
+      <section id="newsletter" className="container-site scroll-mt-28 py-20">
         <div className="card-surface grid gap-8 p-8 md:grid-cols-[auto_1fr] md:p-12">
           <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-burgundy-soft text-primary">
             <Newspaper className="h-8 w-8" aria-hidden="true" />
