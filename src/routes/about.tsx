@@ -84,6 +84,18 @@ function About() {
       </section>
 
       <ContactCta />
+
+      <section className="container-site mt-16" aria-labelledby="join-us-title">
+        <div className="card-surface p-6 sm:p-10">
+          <h2 id="join-us-title" className="text-3xl md:text-4xl">Join Us</h2>
+          <p className="mt-5 max-w-3xl text-lg">
+            Membership is available to anyone interested in a heart-health program and its associated activities, but people who join are most often those who have had a cardiac incident or surgery. CASE encourages participation by spouses and significant others in our social and educational events.
+          </p>
+          <a className="btn btn-primary mt-7" href="https://form.jotform.com/250256478656063">
+            Join CASE
+          </a>
+        </div>
+      </section>
     </>
   );
 }
