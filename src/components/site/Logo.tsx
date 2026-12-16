@@ -6,17 +6,17 @@ export function Logo({ className = "" }: { className?: string }) {
     <Link
       to="/"
       onClick={() => setTimeout(() => window.scrollTo({ top: 0 }), 50)}
-      className={`flex min-w-0 flex-col items-start leading-none ${className}`}
+      className={`flex min-w-0 items-center gap-2.5 leading-none sm:gap-3 ${className}`}
       aria-label="CASE — Cardiac Athletic Society of Edmonton, home"
     >
       <img
         src={logoSrc}
         alt=""
-        width={1920}
-        height={600}
-        className="h-8 w-auto max-w-full object-contain mix-blend-multiply sm:h-10"
+        width={256}
+        height={250}
+        className="h-14 w-14 shrink-0 object-contain mix-blend-multiply sm:h-16 sm:w-16"
       />
-      <span className="mt-1 max-w-[220px] text-[11px] font-semibold leading-tight text-primary sm:max-w-none sm:text-[12px]">
+      <span className="max-w-[150px] text-[12px] font-bold leading-snug text-primary sm:max-w-[170px] sm:text-[13px]">
         Cardiac Athletic Society of Edmonton
       </span>
     </Link>
