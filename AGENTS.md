@@ -16,6 +16,8 @@
 - All CASE brand placements use the shared Logo component and its proportionally sized mascot beside the full name, so header, footer and Members stay consistent.
 - Keep the optimized CASE logo as a bundled source-controlled image and the matching favicon as a square public PNG, ensuring brand assets also work in standalone Netlify deployments.
 
-- Header-specific navigation stays in SiteHeader; use existing route sections for direct destinations and keep footer navigation independent, so header refinements preserve page access.
+- Header-specific navigation stays in SiteHeader; use dedicated pages where available and route sections otherwise, keeping footer navigation independent so header refinements preserve page access.
+
+- Benefits has a dedicated /benefits route with client-supplied static copy in src/data/benefits.ts; keep article sources alongside their sections so health content retains attribution.
 
 - Reserve future photography with the shared blank PhotoPlaceholder instead of image elements or carousel controls, so pages never request generated photos while awaiting client assets.

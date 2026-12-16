@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as ActivitiesRouteImport } from './routes/activities'
+import { Route as BenefitsRouteImport } from './routes/benefits'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as MembersRouteImport } from './routes/members'
@@ -37,6 +38,11 @@ const AccessibilityRoute = AccessibilityRouteImport.update({
 const ActivitiesRoute = ActivitiesRouteImport.update({
   id: '/activities',
   path: '/activities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BenefitsRoute = BenefitsRouteImport.update({
+  id: '/benefits',
+  path: '/benefits',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -70,6 +76,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/activities': typeof ActivitiesRoute
+  '/benefits': typeof BenefitsRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/members': typeof MembersRoute
@@ -81,6 +88,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/activities': typeof ActivitiesRoute
+  '/benefits': typeof BenefitsRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/members': typeof MembersRoute
@@ -93,6 +101,7 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/activities': typeof ActivitiesRoute
+  '/benefits': typeof BenefitsRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
   '/members': typeof MembersRoute
@@ -106,6 +115,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/accessibility'
     | '/activities'
+    | '/benefits'
     | '/contact'
     | '/events'
     | '/members'
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/accessibility'
     | '/activities'
+    | '/benefits'
     | '/contact'
     | '/events'
     | '/members'
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/about'
     | '/accessibility'
     | '/activities'
+    | '/benefits'
     | '/contact'
     | '/events'
     | '/members'
@@ -140,6 +152,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
   ActivitiesRoute: typeof ActivitiesRoute
+  BenefitsRoute: typeof BenefitsRoute
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
   MembersRoute: typeof MembersRoute
@@ -175,6 +188,13 @@ declare module '@tanstack/react-router' {
       path: '/activities'
       fullPath: '/activities'
       preLoaderRoute: typeof ActivitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/benefits': {
+      id: '/benefits'
+      path: '/benefits'
+      fullPath: '/benefits'
+      preLoaderRoute: typeof BenefitsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -220,6 +240,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
   ActivitiesRoute: ActivitiesRoute,
+  BenefitsRoute: BenefitsRoute,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
   MembersRoute: MembersRoute,

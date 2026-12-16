@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 
 const HEADER_LINKS = [
   { to: "/about", hash: "", label: "About Us" },
-  { to: "/", hash: "benefits", label: "Benefits" },
+  { to: "/benefits", hash: "", label: "Benefits" },
   { to: "/events", hash: "newsletter", label: "Newsletter" },
   { to: "/activities", hash: "", label: "Exercise" },
   { to: "/about", hash: "history", label: "History" },
