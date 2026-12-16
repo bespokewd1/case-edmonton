@@ -1,11 +1,22 @@
 import { Link } from "@tanstack/react-router";
-import { CalendarClock, MapPin, Clock, Tag } from "lucide-react";
+import { CalendarClock, Camera, MapPin, Clock, Tag } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CaseEvent } from "@/data/events";
 
-/** Empty reserved space for future client-supplied photography. */
+/** Reserved space for future client-supplied photography. */
 export function PhotoPlaceholder({ className = "" }: { className?: string }) {
-  return <div aria-hidden="true" data-testid="photo-placeholder" className={`w-full bg-secondary ${className}`} />;
+  return (
+    <div
+      role="img"
+      aria-label="Photo coming soon — reserved for CASE community photography"
+      data-testid="photo-placeholder"
+      className={`flex w-full flex-col items-center justify-center gap-1.5 border-2 border-dashed border-primary/20 bg-secondary px-4 py-6 text-center ${className}`}
+    >
+      <Camera className="h-7 w-7 text-primary/45" aria-hidden="true" />
+      <p className="text-sm font-bold text-primary/80">Photo Coming Soon</p>
+      <p className="max-w-[24ch] text-xs text-muted-foreground">Reserved for CASE community photography</p>
+    </div>
+  );
 }
 
 export function PageHero({ eyebrow, title, text, photoPlaceholder = false }: { eyebrow: string; title: string; text: string; photoPlaceholder?: boolean }) {
