@@ -22,7 +22,6 @@ const EXERCISE_LINKS = [
 const MORE_LINKS = [
   { to: "/", hash: "", label: "Home" },
   { to: "/events", hash: "", label: "News & Events" },
-  { to: "/events", hash: "education", label: "Education" },
   { to: "/activities", hash: "social", label: "Social Programs" },
   { to: "/membership", hash: "", label: "Membership" },
   { to: "/contact", hash: "", label: "Contact" },
