@@ -55,7 +55,7 @@ function Home() {
             </p>
             <div className="mt-7 hidden flex-wrap gap-3 lg:flex">
               <Button asChild variant="ghost" className="btn btn-primary rounded-xl"><Link to="/activities">Explore Activities</Link></Button>
-              <Button asChild variant="ghost" className="btn btn-outline rounded-xl"><Link to="/membership">Become a Member</Link></Button>
+              <Button asChild variant="ghost" className="btn btn-outline rounded-xl"><a href="https://form.jotform.com/250256478656063">Become a Member</a></Button>
             </div>
           </div>
           <div className="min-w-0 lg:col-start-2 lg:row-start-1">
@@ -63,7 +63,7 @@ function Home() {
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:hidden">
             <Button asChild variant="ghost" className="btn btn-primary rounded-xl"><Link to="/activities">Explore Activities</Link></Button>
-            <Button asChild variant="ghost" className="btn btn-outline rounded-xl"><Link to="/membership">Become a Member</Link></Button>
+            <Button asChild variant="ghost" className="btn btn-outline rounded-xl"><a href="https://form.jotform.com/250256478656063">Become a Member</a></Button>
           </div>
         </div>
       </section>
