@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Dumbbell, GraduationCap, Trophy, Users } from "lucide-react";
 import { pageHead } from "@/lib/site";
 import { ContactCta, PageHero, SectionHeading, PhotoPlaceholder } from "@/components/site/Blocks";
+import { historyContent } from "@/data/history";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -12,14 +13,6 @@ export const Route = createFileRoute("/about")({
     }),
   component: About,
 });
-
-const timeline = [
-  { year: "1979", text: "Early cardiac rehabilitation community roots." },
-  { year: "1980", text: "University of Alberta Cardiac Self-Help Group established." },
-  { year: "1989", text: "CASE formally registered as a society." },
-  { year: "2012", text: "Exercise activities moved to Terwillegar." },
-  { year: "Today", text: "Continuing to bring Edmonton residents together through recreation, education, and community activities." },
-];
 
 function About() {
   return (
@@ -42,25 +35,87 @@ function About() {
         </div>
       </section>
 
-      <section id="history" className="scroll-mt-28 bg-secondary py-20">
-        <div className="container-site grid gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading eyebrow="Our story" title="More than four decades of keeping each other moving" />
-            <div className="mt-6 space-y-4 text-lg">
-              <p>CASE traces its roots to 1979, when cardiac rehabilitation staff at the University of Alberta Hospital set out to help patients keep up a lifetime of heart-healthy exercise after finishing their rehabilitation program.</p>
-              <p>That original purpose still guides CASE today. Over the years it has grown into a community built around exercise, education, recreation, and lasting friendships.</p>
-              <p>The Cardiac Athletic Society of Edmonton was formally registered as a society in 1989.</p>
-            </div>
+      <section id="history" className="scroll-mt-28 bg-secondary py-16 md:py-20" aria-labelledby="history-title">
+        <div className="container-site">
+          <div id="history-title">
+            <SectionHeading eyebrow="Our story" title="The History of CASE" />
           </div>
-          <ol className="relative space-y-8 border-l-2 border-primary/25 pl-8" aria-label="CASE history timeline">
-            {timeline.map((t) => (
-              <li key={t.year} className="relative">
-                <span className="absolute -left-[2.6rem] top-1 h-5 w-5 rounded-full border-4 border-secondary bg-primary" aria-hidden="true" />
-                <p className="text-2xl font-extrabold text-primary">{t.year}</p>
-                <p className="mt-1 text-lg">{t.text}</p>
+
+          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="CASE history milestones">
+            {historyContent.milestones.map((milestone) => (
+              <li key={milestone.year} className="card-surface border-t-4 border-t-warm p-5">
+                <p className="text-2xl font-extrabold text-primary">{milestone.year}</p>
+                <p className="mt-1 font-semibold text-muted-foreground">{milestone.text}</p>
               </li>
             ))}
           </ol>
+
+          <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
+            <article className="card-surface p-6 sm:p-8 lg:p-10">
+              <p className="eyebrow">1979 · University of Alberta</p>
+              <h3 className="mt-4 text-2xl sm:text-3xl">Rehabilitation Unit – Unit 56</h3>
+              <div className="mt-6 space-y-5 text-lg leading-relaxed">
+                {historyContent.rehabilitationParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+              </div>
+            </article>
+
+            <article className="card-surface p-6 sm:p-8 lg:p-10">
+              <p className="eyebrow">1980 · University of Alberta</p>
+              <h3 className="mt-4 text-2xl sm:text-3xl">Cardiac Self-Help Group</h3>
+              <div className="mt-6 space-y-5 text-lg leading-relaxed">
+                {historyContent.selfHelpParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                <p>Its main objective as stated by Walter Schoepp was:</p>
+                <blockquote className="rounded-r-xl border-l-4 border-warm bg-secondary px-5 py-4 font-semibold text-primary">
+                  “{historyContent.selfHelpQuote}”.
+                </blockquote>
+              </div>
+            </article>
+          </div>
+
+          <article className="card-surface mt-6 p-6 sm:p-8 lg:p-10">
+            <p className="eyebrow">1988–1990 · An independent society</p>
+            <h3 className="mt-4 max-w-4xl text-2xl sm:text-3xl">Cardiac Athletic Society of Edmonton (CASE)</h3>
+            <p className="mt-6 max-w-5xl text-lg leading-relaxed">{historyContent.caseFormationParagraph}</p>
+
+            <div className="mt-10 grid items-start gap-6 lg:grid-cols-2">
+              <section className="rounded-2xl bg-secondary p-6 sm:p-7" aria-labelledby="original-activities-title">
+                <h4 id="original-activities-title" className="text-2xl font-bold text-primary">Activities adopted from the Self-Help Group</h4>
+                <p className="mt-4 leading-relaxed">{historyContent.adoptedIntroduction}</p>
+                <ul className="mt-5 space-y-3">
+                  {historyContent.originalActivities.map((activity) => (
+                    <li key={activity} className="flex gap-3 leading-relaxed">
+                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-warm" aria-hidden="true" />
+                      <span>{activity}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+
+              <section className="rounded-2xl bg-secondary p-6 sm:p-7" aria-labelledby="later-activities-title">
+                <h4 id="later-activities-title" className="text-2xl font-bold text-primary">How CASE evolved</h4>
+                <p className="mt-4 leading-relaxed">{historyContent.evolutionParagraph}</p>
+                <p className="mt-5 font-bold">Other activities were added:</p>
+                <ul className="mt-4 space-y-3">
+                  {historyContent.laterActivities.map((activity) => (
+                    <li key={activity} className="flex gap-3 leading-relaxed">
+                      <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-warm" aria-hidden="true" />
+                      <span>{activity}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            </div>
+
+            <div className="mt-10 grid gap-5 border-t border-border pt-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-10">
+              <h4 className="text-2xl font-bold text-primary">Exercise locations and instruction</h4>
+              <p className="max-w-5xl text-lg leading-relaxed">{historyContent.exerciseHistoryParagraph}</p>
+            </div>
+          </article>
+
+          <footer className="mt-8 rounded-2xl border border-border bg-card p-6 sm:p-8">
+            <p className="eyebrow">History attribution</p>
+            <p className="mt-4 max-w-5xl leading-relaxed text-muted-foreground">{historyContent.attribution}</p>
+          </footer>
         </div>
       </section>
 
