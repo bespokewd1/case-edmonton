@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { Dumbbell, GraduationCap, Info, Users, Clock } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
+import { Dumbbell, GraduationCap, Info, Users } from "lucide-react";
 import { pageHead } from "@/lib/site";
-import { Notice, PageHero, SectionHeading } from "@/components/site/Blocks";
+import { PageHero, SectionHeading } from "@/components/site/Blocks";
 
 export const Route = createFileRoute("/membership")({
   head: () =>
@@ -31,21 +31,6 @@ function Membership() {
     <>
       <PageHero eyebrow="Membership" title="Join a Community That Cares About Staying Active" text="CASE brings together people interested in heart-healthy living, recreation, education, and meaningful social connections." photoPlaceholder />
 
-      <section className="container-site grid gap-10 py-20 lg:grid-cols-2">
-        <div>
-          <SectionHeading eyebrow="Who can join?" title="Everyone interested in active living is welcome" />
-          <div className="mt-6 space-y-4 text-lg">
-            <p>Membership is open to anyone with an interest in maintaining a healthy heart, with a range of activities that support a healthy lifestyle — including exercise, educational sessions, and social events.</p>
-            <p>CASE encourages spouses and significant others to take part in all programs and events.</p>
-            <p>Many members join after cardiac rehabilitation, but it isn't required.</p>
-          </div>
-        </div>
-        <div className="card-surface self-start p-8">
-          <h2 className="text-2xl">Membership Fees</h2>
-          <Notice>For current membership fees and details, please contact CASE.</Notice>
-        </div>
-      </section>
-
       <section className="bg-secondary py-20">
         <div className="container-site">
           <SectionHeading center eyebrow="Benefits" title="What membership offers" />
@@ -73,12 +58,6 @@ function Membership() {
           ))}
         </ol>
 
-        <div className="mx-auto mt-14 max-w-2xl rounded-2xl border-2 border-dashed border-sage bg-sage-soft p-8 text-center">
-          <p className="inline-flex items-center gap-2 font-bold text-sage-deep"><Clock className="h-5 w-5" aria-hidden="true" />Coming Soon</p>
-          <h2 className="mt-2 text-2xl">Online Registration — Coming Soon</h2>
-          <p className="mt-3 text-lg">We're working on making online membership registration available in the future. For now, please contact CASE directly for membership information.</p>
-          <Link to="/contact" className="btn btn-primary mt-6">Contact CASE</Link>
-        </div>
       </section>
     </>
   );
