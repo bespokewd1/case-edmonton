@@ -41,15 +41,6 @@ function About() {
             <SectionHeading eyebrow="Our story" title="The History of CASE" />
           </div>
 
-          <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="CASE history milestones">
-            {historyContent.milestones.map((milestone) => (
-              <li key={milestone.year} className="card-surface border-t-4 border-t-warm p-5">
-                <p className="text-2xl font-extrabold text-primary">{milestone.year}</p>
-                <p className="mt-1 font-semibold text-muted-foreground">{milestone.text}</p>
-              </li>
-            ))}
-          </ol>
-
           <div className="mt-8 grid items-start gap-6 lg:grid-cols-2">
             <article className="card-surface p-6 sm:p-8 lg:p-10">
               <p className="eyebrow">1979 · University of Alberta</p>

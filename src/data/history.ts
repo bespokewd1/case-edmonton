@@ -1,10 +1,4 @@
 export const historyContent = {
-  milestones: [
-    { year: "1979", text: "Rehabilitation Unit discussions begin" },
-    { year: "1980", text: "Cardiac Self-Help Group founded" },
-    { year: "1989", text: "CASE registered as a society" },
-    { year: "1990", text: "First CASE Annual General Meeting" },
-  ],
   rehabilitationParagraphs: [
     "In 1979 discussions were held between Barbara Stevens, a Nurse Coordinator in the University of Alberta Rehabilitation Unit, and Walter Schoepp an outpatient in the programme. They concluded that cardiac outpatients needed to include their spouse and their families in the rehabilitation process and that a self-help group appeared to be the appropriate mechanism.",
     "At the same time, operating under the umbrella of the U of A Rehabilitation Unit was an exercise programme called the U of A - Cardiac Athletic League. It was composed of outpatients from the U of A Self-Help Group based on a referral from their cardiologist.",
