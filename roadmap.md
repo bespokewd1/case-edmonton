@@ -1,3 +1,4 @@
-# CASE Benefits page
-- [x] Add the supplied content in four readable sections and connect the Benefits menu.
-- [x] Check desktop and phone layouts, section links, and site tests.
+# More menu and member resources
+- [x] Update the More menu and add the Members Only → Photos submenu.
+- [x] Add Coming Soon pages for Photos, Archives, and CASE Bylaws.
+- [x] Verify desktop and mobile navigation, new pages, and site tests.

@@ -49,6 +49,21 @@ export function PageHero({ eyebrow, title, text, photoPlaceholder = false }: { e
   );
 }
 
+export function ComingSoonPage({ eyebrow, title, text, showPhotoPlaceholder = false }: { eyebrow: string; title: string; text: string; showPhotoPlaceholder?: boolean }) {
+  return (
+    <section className="container-site py-16 md:py-24">
+      <div className="card-surface mx-auto max-w-3xl p-8 md:p-12">
+        <p className="eyebrow">{eyebrow}</p>
+        <p className="mt-6 inline-block rounded-full bg-sage-soft px-4 py-1 text-sm font-bold text-sage-deep">Coming Soon</p>
+        <h1 className="mt-4 text-4xl md:text-5xl">{title}</h1>
+        <p className="mt-5 text-lg text-muted-foreground md:text-xl">{text}</p>
+        {showPhotoPlaceholder && <PhotoPlaceholder className="mt-8 aspect-[16/7] rounded-2xl" />}
+        <Link to="/contact" className="btn btn-outline mt-8">Contact CASE</Link>
+      </div>
+    </section>
+  );
+}
+
 export function SectionHeading({ eyebrow, title, text, center }: { eyebrow?: string; title: string; text?: string; center?: boolean }) {
   return (
     <div className={`max-w-2xl ${center ? "mx-auto text-center" : ""}`}>

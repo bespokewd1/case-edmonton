@@ -13,13 +13,17 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AccessibilityRouteImport } from './routes/accessibility'
 import { Route as ActivitiesRouteImport } from './routes/activities'
+import { Route as ArchivesRouteImport } from './routes/archives'
 import { Route as BenefitsRouteImport } from './routes/benefits'
+import { Route as BylawsRouteImport } from './routes/bylaws'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as MembersRouteImport } from './routes/members'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as NewsletterRouteImport } from './routes/newsletter'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as MembersIndexRouteImport } from './routes/members/index'
+import { Route as MembersPhotosRouteImport } from './routes/members/photos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,9 +45,19 @@ const ActivitiesRoute = ActivitiesRouteImport.update({
   path: '/activities',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArchivesRoute = ArchivesRouteImport.update({
+  id: '/archives',
+  path: '/archives',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BenefitsRoute = BenefitsRouteImport.update({
   id: '/benefits',
   path: '/benefits',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BylawsRoute = BylawsRouteImport.update({
+  id: '/bylaws',
+  path: '/bylaws',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -76,32 +90,49 @@ const PrivacyRoute = PrivacyRouteImport.update({
   path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MembersIndexRoute = MembersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => MembersRoute,
+} as any)
+const MembersPhotosRoute = MembersPhotosRouteImport.update({
+  id: '/photos',
+  path: '/photos',
+  getParentRoute: () => MembersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/activities': typeof ActivitiesRoute
+  '/archives': typeof ArchivesRoute
   '/benefits': typeof BenefitsRoute
+  '/bylaws': typeof BylawsRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
-  '/members': typeof MembersRoute
+  '/members': typeof MembersRouteWithChildren
   '/membership': typeof MembershipRoute
   '/newsletter': typeof NewsletterRoute
   '/privacy': typeof PrivacyRoute
+  '/members/photos': typeof MembersPhotosRoute
+  '/members/': typeof MembersIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/activities': typeof ActivitiesRoute
+  '/archives': typeof ArchivesRoute
   '/benefits': typeof BenefitsRoute
+  '/bylaws': typeof BylawsRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
-  '/members': typeof MembersRoute
   '/membership': typeof MembershipRoute
   '/newsletter': typeof NewsletterRoute
   '/privacy': typeof PrivacyRoute
+  '/members/photos': typeof MembersPhotosRoute
+  '/members': typeof MembersIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -109,13 +140,17 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/accessibility': typeof AccessibilityRoute
   '/activities': typeof ActivitiesRoute
+  '/archives': typeof ArchivesRoute
   '/benefits': typeof BenefitsRoute
+  '/bylaws': typeof BylawsRoute
   '/contact': typeof ContactRoute
   '/events': typeof EventsRoute
-  '/members': typeof MembersRoute
+  '/members': typeof MembersRouteWithChildren
   '/membership': typeof MembershipRoute
   '/newsletter': typeof NewsletterRoute
   '/privacy': typeof PrivacyRoute
+  '/members/photos': typeof MembersPhotosRoute
+  '/members/': typeof MembersIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -124,39 +159,50 @@ export interface FileRouteTypes {
     | '/about'
     | '/accessibility'
     | '/activities'
+    | '/archives'
     | '/benefits'
+    | '/bylaws'
     | '/contact'
     | '/events'
     | '/members'
     | '/membership'
     | '/newsletter'
     | '/privacy'
+    | '/members/photos'
+    | '/members/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/accessibility'
     | '/activities'
+    | '/archives'
     | '/benefits'
+    | '/bylaws'
     | '/contact'
     | '/events'
-    | '/members'
     | '/membership'
     | '/newsletter'
     | '/privacy'
+    | '/members/photos'
+    | '/members'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/accessibility'
     | '/activities'
+    | '/archives'
     | '/benefits'
+    | '/bylaws'
     | '/contact'
     | '/events'
     | '/members'
     | '/membership'
     | '/newsletter'
     | '/privacy'
+    | '/members/photos'
+    | '/members/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -164,10 +210,12 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AccessibilityRoute: typeof AccessibilityRoute
   ActivitiesRoute: typeof ActivitiesRoute
+  ArchivesRoute: typeof ArchivesRoute
   BenefitsRoute: typeof BenefitsRoute
+  BylawsRoute: typeof BylawsRoute
   ContactRoute: typeof ContactRoute
   EventsRoute: typeof EventsRoute
-  MembersRoute: typeof MembersRoute
+  MembersRoute: typeof MembersRouteWithChildren
   MembershipRoute: typeof MembershipRoute
   NewsletterRoute: typeof NewsletterRoute
   PrivacyRoute: typeof PrivacyRoute
@@ -203,11 +251,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActivitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/archives': {
+      id: '/archives'
+      path: '/archives'
+      fullPath: '/archives'
+      preLoaderRoute: typeof ArchivesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/benefits': {
       id: '/benefits'
       path: '/benefits'
       fullPath: '/benefits'
       preLoaderRoute: typeof BenefitsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bylaws': {
+      id: '/bylaws'
+      path: '/bylaws'
+      fullPath: '/bylaws'
+      preLoaderRoute: typeof BylawsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -252,18 +314,47 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/members/': {
+      id: '/members/'
+      path: '/'
+      fullPath: '/members/'
+      preLoaderRoute: typeof MembersIndexRouteImport
+      parentRoute: typeof MembersRoute
+    }
+    '/members/photos': {
+      id: '/members/photos'
+      path: '/photos'
+      fullPath: '/members/photos'
+      preLoaderRoute: typeof MembersPhotosRouteImport
+      parentRoute: typeof MembersRoute
+    }
   }
 }
+
+interface MembersRouteChildren {
+  MembersPhotosRoute: typeof MembersPhotosRoute
+  MembersIndexRoute: typeof MembersIndexRoute
+}
+
+const MembersRouteChildren: MembersRouteChildren = {
+  MembersPhotosRoute: MembersPhotosRoute,
+  MembersIndexRoute: MembersIndexRoute,
+}
+
+const MembersRouteWithChildren =
+  MembersRoute._addFileChildren(MembersRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AccessibilityRoute: AccessibilityRoute,
   ActivitiesRoute: ActivitiesRoute,
+  ArchivesRoute: ArchivesRoute,
   BenefitsRoute: BenefitsRoute,
+  BylawsRoute: BylawsRoute,
   ContactRoute: ContactRoute,
   EventsRoute: EventsRoute,
-  MembersRoute: MembersRoute,
+  MembersRoute: MembersRouteWithChildren,
   MembershipRoute: MembershipRoute,
   NewsletterRoute: NewsletterRoute,
   PrivacyRoute: PrivacyRoute,
