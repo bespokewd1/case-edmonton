@@ -57,6 +57,10 @@ export function ComingSoonPage({ eyebrow, title, text, showPhotoPlaceholder = fa
         <p className="mt-6 inline-block rounded-full bg-sage-soft px-4 py-1 text-sm font-bold text-sage-deep">Coming Soon</p>
         <h1 className="mt-4 text-4xl md:text-5xl">{title}</h1>
         <p className="mt-5 text-lg text-muted-foreground md:text-xl">{text}</p>
+        <div role="note" className="mt-7 rounded-xl border-l-4 border-warm bg-secondary px-5 py-4">
+          <p className="font-bold text-primary">Member login is not set up yet.</p>
+          <p className="mt-1 text-muted-foreground">Please do not try to sign in or create an account. We’ll announce it when member access is ready.</p>
+        </div>
         {showPhotoPlaceholder && <PhotoPlaceholder className="mt-8 aspect-[16/7] rounded-2xl" />}
         <Link to="/contact" className="btn btn-outline mt-8">Contact CASE</Link>
       </div>
