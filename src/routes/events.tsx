@@ -2,8 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Newspaper } from "lucide-react";
 import { pageHead } from "@/lib/site";
 import { upcomingEvents } from "@/data/events";
-import { ClipArtPanel, ContactCta, EmptyEvents, EventCard, PageHero, SectionHeading, PhotoPlaceholder } from "@/components/site/Blocks";
+import { ClipArtPanel, ContactCta, EmptyEvents, EventCard, PageHero, SectionHeading } from "@/components/site/Blocks";
 import { clipArt } from "@/data/clipart";
+import educationAgeismPhoto from "@/assets/education-ageism.webp";
 
 export const Route = createFileRoute("/events")({
   head: () =>
@@ -37,7 +38,8 @@ function Events() {
       <section id="education" className="scroll-mt-28 bg-secondary py-20">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <div>
-            <SectionHeading eyebrow="Education" title="Learning Together" text="CASE hosts educational sessions on heart health, exercise, lifestyle, and other useful topics." />
+            <SectionHeading eyebrow="Education" title="Learning Together" text="Mae Hadley arranges for speakers to present a wide range of topics that may be of interest to CASE members." />
+            <p className="mt-4 text-lg text-muted-foreground">These talks are usually held at the Booster Juice Community Recreation Centre.</p>
             <p className="mt-4 rounded-xl bg-card px-5 py-4 text-lg font-semibold shadow-soft">These sessions are free and open to members, their friends, and prospective new members.</p>
             <h3 className="mt-8 text-xl">Topics may include</h3>
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -47,7 +49,17 @@ function Events() {
             </ul>
             <p className="mt-6 text-muted-foreground">Guest speakers may include healthcare professionals and community specialists.</p>
           </div>
-          <PhotoPlaceholder className="aspect-[4/3] w-full rounded-3xl" />
+          <figure className="card-surface p-3 sm:p-4">
+            <img
+              src={educationAgeismPhoto}
+              alt="CASE members seated around tables at Boston Pizza during an educational session"
+              width={1400}
+              height={700}
+              loading="lazy"
+              className="h-auto w-full rounded-2xl object-cover"
+            />
+            <figcaption className="px-2 pb-1 pt-4 text-base leading-relaxed text-muted-foreground">Here we are at Boston Pizza talking about Ageism.</figcaption>
+          </figure>
         </div>
       </section>
 
