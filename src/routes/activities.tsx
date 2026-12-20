@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { MapPin } from "lucide-react";
 import { pageHead } from "@/lib/site";
-import { ClipArtPanel, ContactCta, Notice, PageHero, PhotoPlaceholder } from "@/components/site/Blocks";
+import { ClientPhoto, ClipArtPanel, ContactCta, Notice, PageHero, PhotoPlaceholder } from "@/components/site/Blocks";
 import { clipArt, type ClipArt } from "@/data/clipart";
+import { activityPhotos, type ActivityPhoto } from "@/data/photos";
 
 export const Route = createFileRoute("/activities")({
   head: () =>
@@ -14,18 +15,18 @@ export const Route = createFileRoute("/activities")({
   component: Activities,
 });
 
-type Item = { id: string; title: string; body: string[]; location?: string; list?: string[]; note?: string; art?: ClipArt[] };
+type Item = { id: string; title: string; body: string[]; location?: string; list?: string[]; note?: string; art?: ClipArt[]; photo?: ActivityPhoto };
 
 const items: Item[] = [
   {
-    id: "exercise", art: [clipArt.exercise, clipArt.pickleball, clipArt.indoorTrack], title: "Healthy at Heart Exercise", 
+    id: "exercise", photo: activityPhotos.exercise, title: "Healthy at Heart Exercise",
     body: ["Our exercise program offers a variety of engaging activities that support heart health, strength, mobility, and social connection — at a pace that's comfortable and accessible.", "Healthy at Heart meets on Tuesdays and Thursdays, starting with an aerobic class and followed by pickleball."],
     list: ["Aerobic exercise — 11:30 a.m. to 12:15 p.m.", "Pickleball — 12:15 p.m. to 12:45 p.m."],
     location: "Booster Juice Recreation Centre (Terwillegar), Edmonton",
     note: "Tuesdays & Thursdays · 11:30 a.m. – 12:45 p.m. New faces are always welcome.",
   },
   {
-    id: "golf", art: [clipArt.outdoorGolf, clipArt.virtualGolf], title: "Golf", 
+    id: "golf", photo: activityPhotos.golf, title: "Golf",
     body: ["Members enjoy regular golf throughout the season at a relaxed, friendly pace that welcomes all skill levels.", "In winter, virtual golf opportunities keep the swing going until spring."],
     location: "Countryside (venue to be confirmed)",
     note: "Contact CASE for current program details.",
@@ -36,7 +37,7 @@ const items: Item[] = [
     note: "Contact CASE for current program details.",
   },
   {
-    id: "bowling", art: [clipArt.bowling], title: "Bowling", 
+    id: "bowling", photo: activityPhotos.bowling, title: "Bowling",
     body: ["A fun, low-impact activity that supports coordination, balance, and camaraderie among members."],
     note: "Contact CASE for current program details.",
   },
@@ -56,7 +57,7 @@ const items: Item[] = [
 function Activities() {
   return (
     <>
-      <PageHero eyebrow="Exercise & Social Programs" title="Stay Active. Enjoy Life. Connect With Others." text="Explore the activities that bring CASE members together throughout the year." photoPlaceholder />
+      <PageHero eyebrow="Exercise & Social Programs" title="Stay Active. Enjoy Life. Connect With Others." text="Explore the activities that bring CASE members together throughout the year." photo={activityPhotos.exercise} />
       <nav aria-label="Programs on this page" className="container-site pt-10">
         <ul className="flex flex-wrap gap-2">
           {items.map((i) => (
@@ -67,7 +68,9 @@ function Activities() {
       <div className="container-site space-y-20 py-16">
         {items.map((i, idx) => (
           <section key={i.id} id={i.id} className="grid scroll-mt-28 items-center gap-10 lg:grid-cols-2">
-            {i.art ? (
+            {i.photo ? (
+              <ClientPhoto photo={i.photo} className={`aspect-[4/3] rounded-3xl ${idx % 2 ? "lg:order-2" : ""}`} />
+            ) : i.art ? (
               <ClipArtPanel items={i.art} className={`rounded-3xl ${idx % 2 ? "lg:order-2" : ""}`} />
             ) : (
               <PhotoPlaceholder className={`aspect-[4/3] rounded-3xl ${idx % 2 ? "lg:order-2" : ""}`} />

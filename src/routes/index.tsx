@@ -3,8 +3,9 @@ import { Activity, Dumbbell, CalendarHeart, Footprints, GraduationCap, Smile, Tr
 import { BenefitCarousel } from "@/components/site/BenefitCarousel";
 import { pageHead } from "@/lib/site";
 import { upcomingEvents } from "@/data/events";
-import { EmptyEvents, EventCard, SectionHeading, PhotoPlaceholder } from "@/components/site/Blocks";
+import { ClientPhoto, EmptyEvents, EventCard, SectionHeading, PhotoPlaceholder } from "@/components/site/Blocks";
 import { clipArt } from "@/data/clipart";
+import { activityPhotos } from "@/data/photos";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -19,12 +20,12 @@ export const Route = createFileRoute("/")({
 });
 
 const activities = [
-  { title: "Heart-Healthy Exercise", text: "Healthy at Heart: aerobics and pickleball every Tuesday and Thursday, 11:30 a.m. – 12:45 p.m., at Booster Juice Recreation Centre (Terwillegar).", icon: HeartPulse, art: clipArt.exercise },
-  { title: "Golf", text: "Enjoy recreational golf with fellow members and participate in seasonal activities.", icon: Trophy, art: clipArt.outdoorGolf },
+  { title: "Heart-Healthy Exercise", text: "Healthy at Heart: aerobics and pickleball every Tuesday and Thursday, 11:30 a.m. – 12:45 p.m., at Booster Juice Recreation Centre (Terwillegar).", icon: HeartPulse, photo: activityPhotos.exercise },
+  { title: "Golf", text: "Enjoy recreational golf with fellow members and participate in seasonal activities.", icon: Trophy, photo: activityPhotos.golf },
   { title: "Walking Groups", text: "Get outdoors, enjoy fresh air, and connect with friends through group walks.", icon: Footprints, art: clipArt.outdoorWalks },
-  { title: "Bowling", text: "Have fun, stay engaged, and enjoy low-impact recreation in a social setting.", icon: CircleDot, art: clipArt.bowling },
+  { title: "Bowling", text: "Have fun, stay engaged, and enjoy low-impact recreation in a social setting.", icon: CircleDot, photo: activityPhotos.bowling },
   { title: "Social Gatherings", text: "Build friendships through community breakfasts, celebrations, and special events.", icon: Coffee, art: clipArt.barbecue },
-  { title: "Educational Sessions", text: "Learn about heart health, wellness, safety, and everyday topics through educational presentations.", icon: GraduationCap, art: null },
+  { title: "Educational Sessions", text: "Learn about heart health, wellness, safety, and everyday topics through educational presentations.", icon: GraduationCap, photo: activityPhotos.education },
 ];
 
 const benefits = [
@@ -59,7 +60,7 @@ function Home() {
             </div>
           </div>
           <div className="min-w-0 lg:col-start-2 lg:row-start-1">
-          <PhotoPlaceholder className="aspect-[4/3] rounded-xl lg:aspect-[5/4]" />
+          <ClientPhoto photo={activityPhotos.exercise} priority className="aspect-[4/3] rounded-xl lg:aspect-[5/4]" />
           </div>
           <div className="grid gap-3 sm:grid-cols-2 lg:hidden">
             <Button asChild variant="ghost" className="btn btn-primary rounded-xl"><Link to="/activities">Explore Activities</Link></Button>
@@ -114,7 +115,9 @@ function Home() {
           <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {activities.map((a) => (
               <li key={a.title} className="card-surface overflow-hidden">
-                {a.art ? (
+                {a.photo ? (
+                  <ClientPhoto photo={a.photo} className="aspect-[16/10] border-b border-border" />
+                ) : a.art ? (
                   <div data-testid="clip-art-panel" className="flex aspect-[16/10] w-full items-center justify-center border-b border-border bg-card p-4">
                     <img src={a.art.src} alt={a.art.alt} width={a.art.width} height={a.art.height} loading="lazy" className="h-full w-auto max-w-full object-contain" />
                   </div>

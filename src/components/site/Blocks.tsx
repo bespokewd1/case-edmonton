@@ -3,6 +3,11 @@ import { CalendarClock, Camera, MapPin, Clock, Tag } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CaseEvent } from "@/data/events";
 import type { ClipArt } from "@/data/clipart";
+import type { ActivityPhoto } from "@/data/photos";
+
+export function ClientPhoto({ photo, className = "", priority = false }: { photo: ActivityPhoto; className?: string; priority?: boolean }) {
+  return <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={priority ? "eager" : "lazy"} fetchPriority={priority ? "high" : "auto"} className={`w-full bg-secondary object-contain ${className}`} />;
+}
 
 /** Reserved space for future client-supplied photography. */
 export function PhotoPlaceholder({ className = "" }: { className?: string }) {
@@ -34,16 +39,16 @@ export function ClipArtPanel({ items, className = "", showLabels = true }: { ite
   );
 }
 
-export function PageHero({ eyebrow, title, text, photoPlaceholder = false }: { eyebrow: string; title: string; text: string; photoPlaceholder?: boolean }) {
+export function PageHero({ eyebrow, title, text, photoPlaceholder = false, photo }: { eyebrow: string; title: string; text: string; photoPlaceholder?: boolean; photo?: ActivityPhoto }) {
   return (
     <section className="border-b border-border bg-card">
-      <div className={`container-site grid items-center gap-10 py-14 md:py-20 ${photoPlaceholder ? "lg:grid-cols-2" : ""}`}>
+      <div className={`container-site grid items-center gap-10 py-14 md:py-20 ${photoPlaceholder || photo ? "lg:grid-cols-2" : ""}`}>
         <div className="max-w-2xl">
           <p className="eyebrow">{eyebrow}</p>
           <h1 className="mt-4 text-4xl md:text-5xl">{title}</h1>
           <p className="mt-5 text-lg text-muted-foreground md:text-xl">{text}</p>
         </div>
-        {photoPlaceholder && <PhotoPlaceholder className="aspect-[4/3] rounded-2xl" />}
+        {photo ? <ClientPhoto photo={photo} priority className="aspect-[4/3] rounded-2xl" /> : photoPlaceholder && <PhotoPlaceholder className="aspect-[4/3] rounded-2xl" />}
       </div>
     </section>
   );
