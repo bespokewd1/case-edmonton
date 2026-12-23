@@ -32,7 +32,7 @@ const items: Item[] = [
     note: "Contact CASE for current program details.",
   },
   {
-    id: "walking", art: [clipArt.outdoorWalks], title: "Walking Group", 
+    id: "walking", photo: activityPhotos.walking, title: "Walking Group",
     body: ["Seasonal summer walking sessions offer a relaxed, social way to build endurance and enjoy the outdoors."],
     note: "Contact CASE for current program details.",
   },
