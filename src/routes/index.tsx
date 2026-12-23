@@ -96,7 +96,7 @@ function Home() {
 
       {/* About intro */}
       <section className="container-site grid items-center gap-12 py-20 lg:grid-cols-2">
-        <PhotoPlaceholder className="aspect-[4/3] w-full rounded-3xl  lg:order-2" />
+        <ClientPhoto photo={activityPhotos.recreationSign} className="aspect-[4/3] w-full rounded-3xl  lg:order-2" />
         <div>
           <SectionHeading eyebrow="About CASE" title="A Community That Keeps You Moving Forward" />
           <div className="mt-6 space-y-4 text-lg">

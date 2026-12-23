@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Dumbbell, GraduationCap, Trophy, Users } from "lucide-react";
 import { pageHead } from "@/lib/site";
-import { ContactCta, PageHero, SectionHeading, PhotoPlaceholder } from "@/components/site/Blocks";
+import { ClientPhoto, ContactCta, PageHero, SectionHeading } from "@/components/site/Blocks";
 import { historyContent } from "@/data/history";
+import { activityPhotos } from "@/data/photos";
 
 export const Route = createFileRoute("/about")({
   head: () =>
@@ -17,7 +18,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageHero eyebrow="About CASE" title="About the Cardiac Athletic Society of Edmonton" text="Building strength, friendships, and community through active living since 1979." photoPlaceholder />
+      <PageHero eyebrow="About CASE" title="About the Cardiac Athletic Society of Edmonton" text="Building strength, friendships, and community through active living since 1979." photo={activityPhotos.recreationCentre} />
 
       <section className="container-site grid gap-12 py-20 lg:grid-cols-2">
         <div>
@@ -111,7 +112,7 @@ function About() {
       </section>
 
       <section className="container-site grid items-center gap-12 py-20 lg:grid-cols-2">
-        <PhotoPlaceholder className="aspect-[4/3] w-full rounded-3xl" />
+        <ClientPhoto photo={activityPhotos.walking} className="aspect-[4/3] w-full rounded-3xl" />
         <div>
           <SectionHeading eyebrow="Our community today" title="Active, curious, and connected" text="Today, CASE members stay involved through a mix of activities that keep the body moving and the friendships growing." />
           <ul className="mt-8 grid gap-4 sm:grid-cols-2">
