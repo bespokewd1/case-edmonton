@@ -22,7 +22,7 @@ export const Route = createFileRoute("/")({
 const activities = [
   { title: "Heart-Healthy Exercise", text: "Healthy at Heart: aerobics and pickleball every Tuesday and Thursday, 11:30 a.m. – 12:45 p.m., at Booster Juice Recreation Centre (Terwillegar).", icon: HeartPulse, photo: activityPhotos.exercise },
   { title: "Golf", text: "Enjoy recreational golf with fellow members and participate in seasonal activities.", icon: Trophy, photo: activityPhotos.golf },
-  { title: "Walking Groups", text: "Get outdoors, enjoy fresh air, and connect with friends through group walks.", icon: Footprints, art: clipArt.outdoorWalks },
+  { title: "Walking Groups", text: "Get outdoors, enjoy fresh air, and connect with friends through group walks.", icon: Footprints, photo: activityPhotos.walking },
   { title: "Bowling", text: "Have fun, stay engaged, and enjoy low-impact recreation in a social setting.", icon: CircleDot, photo: activityPhotos.bowling },
   { title: "Social Gatherings", text: "Build friendships through community breakfasts, celebrations, and special events.", icon: Coffee, art: clipArt.barbecue },
   { title: "Educational Sessions", text: "Learn about heart health, wellness, safety, and everyday topics through educational presentations.", icon: GraduationCap, photo: activityPhotos.education },
